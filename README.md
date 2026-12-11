@@ -33,6 +33,16 @@ Process the default `import.csv` file:
 python3 download_resize_images.py
 ```
 
+You can also use the Makefile:
+
+```bash
+make install
+make test
+make run
+make lint
+make clean
+```
+
 Process another CSV file:
 
 ```bash
