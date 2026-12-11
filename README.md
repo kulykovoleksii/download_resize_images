@@ -1,35 +1,55 @@
-# Image Processor
+# Download and resize images
 
-## Overview
-This Python script automates the downloading and processing of images listed in a CSV file. It is designed to fetch images from specified URLs, resize and crop them to a standardized format, and save them in designated directories for original and processed images.
+This script downloads images listed in a CSV file and converts each one to a
+560x399 JPEG. It keeps the original image and saves the resized copy separately.
 
-## Features
-- **Automatic Image Downloading**: Downloads images from URLs specified in a CSV file.
-- **Image Resizing and Cropping**: Adjusts image dimensions to fit a standard size while maintaining the aspect ratio.
-- **Error Logging**: Captures and logs any errors during the download or processing phases, ensuring the process continues uninterrupted.
+## Installation
 
-## Requirements
-- Python 3.x
-- Libraries: `PIL`, `requests`, `csv`, `os`
+Python 3.9 or newer is required. Install the dependencies with:
 
-To install the required Python libraries, run:
 ```bash
-pip install Pillow requests
+python3 -m pip install Pillow requests
 ```
-## Project Structure
-project/
-│
-├── source/                    # Directory for storing original images
-├── target/                    # Directory for storing processed images
-├── error.log                  # Error log file
-├── cars.csv                   # CSV file containing image URLs
-├── image_processor.py         # Main script for downloading and processing images
-└── README.md                  # Documentation file
 
-## Usage
-Ensure that cars.csv is in the project directory and contains URLs of images to be processed. The CSV format should include headers with at least one column for URLs.
-Navigate to the project directory in the command line.
-Execute the script with:
+## CSV format
+
+The CSV file should use a semicolon (`;`) as the separator. Put the image URL in
+the last column of every row:
+
+```text
+Product name;Price;Image URL
+Green shaker;$12.80;https://example.com/shaker.png
+Night serum;$60.15;https://example.com/serum.jpg
+```
+
+By default, the script reads `import.csv`. If the CSV has a header, pass
+`--has-header` so the first row is skipped.
+
+## Running the script
+
+Process the default `import.csv` file:
+
 ```bash
 python3 download_resize_images.py
 ```
+
+Process another CSV file:
+
+```bash
+python3 download_resize_images.py products.csv
+```
+
+Skip a header and choose custom output folders:
+
+```bash
+python3 download_resize_images.py products.csv --has-header --source originals --target resized
+```
+
+The script creates `source/` and `target/` automatically. With the default
+settings:
+
+- original images are saved in `source/`
+- resized images are saved in `target/`
+- download and processing errors are added to `error.log`
+
+Output files are named `car_1.jpg`, `car_2.jpg`, and so on.
